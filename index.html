@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANDC SmartProf</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<!-- ══ LOGIN PAGE ══ -->
+<div id="login-page">
+  <div class="login-left">
+    <div class="login-logo">
+      <div class="logo-placeholder">
+        <img src="logo.png" alt="loading">
+      </div>
+      <h2>ANDC SmartProf</h2>
+    </div>
+
+    <div class="login-form-area">
+      <h3>Login</h3>
+      <p style="color: white;">Welcome!<br>Please log in to your account.</p>
+      <div class="tab-row", style="color: white;">
+        <button style="color: black;" class="tab-btn" onclick="setTab('faculty', this)">Faculty</button>
+        <button style="color: black;" class="tab-btn active" onclick="setTab('student', this)">Student</button>
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Username" id="username-input">
+      </div>
+      <div class="form-group">
+        <input type="password" placeholder="Password" id="password-input">
+        <button class="eye-btn" onclick="togglePwd()">👁</button>
+      </div>
+      <a style="color: white;" class="forgot">Forgot Password</a>
+      <div class="captcha-box">
+        <input type="checkbox" id="captcha-cb">
+        <label for="captcha-cb">I'm not a robot</label>
+        <div class="captcha-logo">
+          <img style="width:18px;height:18px;" src="captcha.png" alt="loading">
+          <div class="rc">reCAPTCHA</div>
+          <div class="brand">Privacy · Terms</div>
+        </div>
+      </div>
+      <button class="login-btn" onclick="doLogin()">Login</button>
+    </div>
+
+    <div class="store-links">
+      <p style="font-size: 18px;">Also available on Android &amp; iOS</p>
+      <div class="store-badges">
+        <div class="badge">
+          <img src="play.png" alt="loading" style="width:18px;height:18px;">
+          <div><div style="font-size:Bold 9px;color:#000000;">GET IT ON</div><div style="color:#000000;font-size:12px;font-weight:700;">Google Play</div></div>
+        </div>
+        <div class="badge">
+          <img src="apple-logo.png" alt="loading" style="width:18px;height:18px;">
+          <div><div style="font-size:Bold 6px;color:#000000;">Download on the</div><div style="color:#000000;font-size:12px;font-weight:700;">App Store</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="illustration"><img src="Login_graphic_1.svg" style="width: 400px;"></div>
+      <!-- <div class="ill-cards">
+        <div class="ill-card"> -->
+          <!-- <div style="width:28px;height:6px;background:#FFF1C0;border-radius:3px;margin-bottom:6px;"></div> -->
+          <!-- <div class="bar-chart">
+            <div class="bar" style="height:30%;background:#FFF1C0;"></div>
+            <div class="bar" style="height:60%;background:#822421;"></div>
+            <div class="bar" style="height:80%;background:#FFF1C0;"></div>
+            <div class="bar" style="height:45%;background:#822421;"></div>
+            <div class="bar" style="height:90%;background:#FFF1C0;"></div>
+            <div class="bar" style="height:55%;background:#822421;"></div>
+          </div> -->
+          <!-- <div class="dots">
+        <div class="dot"></div>
+        <div class="dot inactive"></div>
+      </div>
+        </div> -->
+        <!-- <div class="ill-card">
+          <div style="width:48px;height:6px;background:#FFC470;border-radius:3px;margin-bottom:6px;"></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="pie-placeholder"></div>
+            <div>
+              <div style="font-size:9px;display:flex;gap:4px;align-items:center;margin-bottom:4px;"><span style="display:inline-block;width:8px;height:8px;background:#f0c040;border-radius:50%;"></span>Item 1</div>
+              <div style="font-size:9px;display:flex;gap:4px;align-items:center;"><span style="display:inline-block;width:8px;height:8px;background:#7b1c1c;border-radius:50%;"></span>Item 2</div>
+            </div>
+          </div>
+        </div>
+        <div class="ill-card">
+          <div style="width:28px;height:6px;background:#f0c040;border-radius:3px;margin-bottom:6px;"></div>
+          <div class="line-chart">
+            <svg viewBox="0 0 80 50"><polyline points="0,45 15,30 30,35 45,15 60,20 80,5" fill="none" stroke="#f0c040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="0,45 15,40 30,42 45,30 60,35 80,25" fill="none" stroke="#7b1c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 2"/></svg>
+          </div>
+        </div>
+      </div> -->
+      <!-- Simple person illustration using CSS shapes -->
+      <!-- <div style="position:relative;height:200px;display:flex;align-items:flex-end;justify-content:center;gap:40px;"> -->
+        <!-- Person 1 (sitting) -->
+        <!-- <div style="position:relative;display:flex;flex-direction:column;align-items:center;"> -->
+          <!-- <div style="width:28px;height:28px;border-radius:50%;background:#f5c189;border:2px solid #e0a060;margin-bottom:2px;"></div> -->
+          <!-- <div style="width:36px;height:60px;background:#7b1c1c;border-radius:6px 6px 0 0;"></div> -->
+          <!-- <div style="width:48px;height:16px;background:#555;border-radius:3px;"></div> -->
+          <!-- <div style="width:70px;height:10px;background:#444;border-radius:3px;margin-top:2px;"></div> -->
+        <!-- </div> -->
+        <!-- Laptop -->
+        <!-- <div style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:80px;height:50px;background:#ddd;border-radius:4px;border:3px solid #999;display:flex;align-items:center;justify-content:center;">
+          <div style="width:60px;height:35px;background:#7b1c1c;border-radius:2px;"></div>
+        </div> -->
+        <!-- Person 2 (standing) -->
+        <!-- <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:16px;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#2d2d2d;border:2px solid #111;margin-bottom:2px;"></div>
+          <div style="width:36px;height:80px;background:#e8a020;border-radius:6px 6px 0 0;"></div>
+          <div style="width:36px;height:20px;background:#e8a020;border-radius:0 0 4px 4px;"></div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD PAGE ══ -->
+<div id="dashboard-page">
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="top-bar-brand">ANDC SmartProf</div>
+    <div class="top-bar-right">
+      <a href="#">My Account</a>
+      <div class="menu-circle">⋮</div>
+    </div>
+  </div>
+
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-profile">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <div class="logo-placeholder">
+          <img style="width: 100%; height: 100%; object-fit: cover;" src="logo.png" alt="loading">
+        </div>
+        <div class="profile-name">SALIM KHAN</div>
+        <div class="profile-course">Course B.SC.(HONOURS) MATHEMATICS</div>
+        <div class="profile-meta">Semester: 4 &nbsp;|&nbsp; Roll No. 240723</div>
+      </div>
+      <nav class="sidebar-nav">
+
+  <!-- Fee Payment -->
+  <a href="dashboard.html" class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+    </svg>
+    Fee Payment
+  </a>
+
+  <!-- Paper Selection -->
+  <a href="paper.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+    </svg>
+    Optional Paper Selection
+  </a>
+
+  <!-- Attendance -->
+  <a href="attendance.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="8" y1="6" x2="21" y2="6"/>
+      <line x1="8" y1="12" x2="21" y2="12"/>
+      <line x1="8" y1="18" x2="21" y2="18"/>
+      <line x1="3" y1="6" x2="3.01" y2="6"/>
+      <line x1="3" y1="12" x2="3.01" y2="12"/>
+      <line x1="3" y1="18" x2="3.01" y2="18"/>
+    </svg>
+    Attendance Summary
+  </a>
+
+  <!-- Scholarship -->
+  <a href="scholarship.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="8" y1="6" x2="21" y2="6"/>
+      <line x1="8" y1="12" x2="21" y2="12"/>
+      <line x1="8" y1="18" x2="21" y2="18"/>
+      <line x1="3" y1="6" x2="3.01" y2="6"/>
+      <line x1="3" y1="12" x2="3.01" y2="12"/>
+      <line x1="3" y1="18" x2="3.01" y2="18"/>
+    </svg>
+    Scholarship Form
+  </a>
+
+  <!-- Notice -->
+  <a href="notice.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+    Notice Board
+  </a>
+
+  <!-- Faculty -->
+  <a href="faculty.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </svg>
+    Faculty Connect
+  </a>
+
+  <!-- Assignments -->
+  <a href="assignment.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    Assignments & Messages
+  </a>
+
+  <!-- IA Report -->
+  <a href="ia.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/>
+      <line x1="16" y1="17" x2="8" y2="17"/>
+      <polyline points="10 9 9 9 8 9"/>
+    </svg>
+    IA Report
+  </a>
+
+  <!-- ICard -->
+  <a href="icard.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
+    ICard Profile
+  </a>
+
+</nav>
+    </div>
+
+    <!-- Main -->
+    <div class="main-content">
+      <div class="page-title">FEE PAYMENT</div>
+      <div class="fee-card">
+        <table class="fee-table">
+          <thead>
+            <tr>
+              <th>Fee Type</th>
+              <th>Amount</th>
+              <th>Payment Status</th>
+              <th>Payment Receipt</th>
+              <th>Txn. Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>COURSE FEE Sem 3 - B.SC.(HONOURS) MATHEMATICS - 2025-26</td>
+              <td>₹ 14205</td>
+              <td><span>SUCCESS</span></td>
+              <td><a href="receipt.pdf" target="_blank">
+  <button class="view-btn">View</button>
+</a></td>
+              <td><button class="view-btn" onclick="openModal()">View</button></td>
+            </tr>
+            <tr>
+              <td>COURSE FEE Sem 1 - B.SC.(HONOURS) MATHEMATICS - 2024-25</td>
+              <td>₹ 14205</td>
+              <td><span>SUCCESS</span></td>
+              <td><a href="receipt2.pdf" target="_blank">
+  <button class="view-btn">View</button>
+</a></td>
+              <td><button class="view-btn" onclick="openModal()">View</button></td>
+            </tr>
+            <!-- <tr>
+              <td>COURSE FEE Sem 3 - B.SC.(HONOURS) COMPUTER SCIENCE - 2023-24</td>
+              <td>₹ 25315</td>
+              <td><span> SUCCESS </span></td>
+              <td><button class="view-btn">View</button></td>
+              <td><button class="view-btn">View</button></td>
+            </tr> -->
+          </tbody>
+        </table>
+      </div>
+      <div class="footer">
+        <strong>Copyright © 2026 Mobiquel.</strong> All rights reserved. &nbsp;&nbsp; Built with ❤ by Mobiquel
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal -->
+<div id="txnModal" class="modal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <span>Payment Details</span>
+      <span class="close-btn" onclick="closeModal()">×</span>
+    </div>
+
+    <table class="modal-table">
+      <tr><td>Amount</td><td>32875</td></tr>
+      <tr><td>Processing Fee</td><td>0.00</td></tr>
+      <tr><td>Transaction Amount</td><td>14205</td></tr>
+      <tr><td>URN</td><td>250920244573816</td></tr>
+      <tr><td>Transaction Date/Time</td><td>20-09-2025 10:05:10</td></tr>
+      <tr><td>Transaction Status</td><td>SUCCESS</td></tr>
+      <tr><td>TransactionId</td><td>ANDC-171424</td></tr>
+    </table>
+
+    <div class="modal-footer">
+      <button onclick="closeModal()">Close</button>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

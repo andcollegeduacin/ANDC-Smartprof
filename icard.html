@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I-Card Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f3f3f3;
+}
+
+/* Main */
+.main-content {
+  margin-left: 220px;
+  padding: 30px;
+}
+
+/* Title */
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #822421;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Card */
+.fee-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+/* Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* Fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+  font-size: 14px;
+  background: transparent;
+  outline: none;
+}
+
+/* Photo */
+.photo-box img {
+  width: 120px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.small-text {
+  font-size: 11px;
+  color: #777;
+  margin-top: 8px;
+}
+
+/* Signature */
+.signature-box img {
+  width: 120px;
+}
+
+/* Button */
+.save-btn {
+  margin-top: 20px;
+  padding: 8px 18px;
+  border: 1px solid #822421;
+  background: transparent;
+  color: #822421;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 12px;
+  color: #777;
+}
+</style>
+
+</head>
+<body>
+
+<div class="main-content">
+
+  <div class="page-title">I-CARD FORM</div>
+
+  <div class="fee-card">
+
+    <div class="form-grid">
+
+      <!-- Left -->
+      <div class="form-group">
+        <label>Student Name</label>
+        <input value="SALIM KHAN">
+      </div>
+
+      <div class="form-group">
+        <label>Course</label>
+        <input value="B.SC.(HONOURS) MATHEMATICS">
+      </div>
+
+      <div class="form-group">
+        <label>Sem</label>
+        <input value="4">
+      </div>
+
+      <div class="form-group">
+        <label>Roll No</label>
+        <input value="240723">
+      </div>
+
+      <div class="form-group">
+        <label>Email ID</label>
+        <input value="salimkhan06@gmail.com">
+      </div>
+
+      <!-- Photo -->
+      <div class="form-group">
+        <label>Passport Photo</label>
+        <div class="photo-box">
+          <img src="photo.jpg" alt="loading">
+        </div>
+        <div class="small-text">
+          Image dimensions must be (5.08x5.08 cm or 600x600 pixels) and max size allowed is 1mb.
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="form-group">
+        <label>Signature</label>
+        <div class="signature-box">
+          <img src="signature.png">
+        </div>
+        <div class="small-text">
+          Signature dimensions must be (5.08 x 2.54 cm or 600x300 pixels) and max size allowed is 1mb.
+        </div>
+      </div>
+
+    </div>
+
+    <button class="save-btn">💾 Save</button>
+
+  </div>
+
+  <div class="footer">
+    Copyright © 2026 Mobiquel. All rights reserved.
+  </div>
+
+</div>
+
+</body>
+</html>
